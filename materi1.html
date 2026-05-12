@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strength Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+    scroll-behavior:smooth;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(180px);
+    top:-200px;
+    left:-150px;
+    opacity:0.4;
+    z-index:-2;
+    animation:gerak1 8s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ec4899;
+    filter:blur(180px);
+    bottom:-200px;
+    right:-150px;
+    opacity:0.4;
+    z-index:-2;
+    animation:gerak2 10s infinite alternate;
+}
+
+@keyframes gerak1{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(100px,80px);
+    }
+}
+
+@keyframes gerak2{
+    from{
+        transform:translate(0,0);
+    }
+    to{
+        transform:translate(-100px,-80px);
+    }
+}
+
+/* PROGRESS BAR */
+
+.progress-container{
+    width:100%;
+    height:7px;
+    background:rgba(255,255,255,0.1);
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:1000;
+}
+
+.progress-bar{
+    width:0%;
+    height:7px;
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+}
+
+/* NAVBAR */
+
+.navbar{
+    width:100%;
+    position:fixed;
+    top:7px;
+    left:0;
+    z-index:999;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 8%;
+    background:rgba(15,23,42,0.7);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid rgba(255,255,255,0.08);
+}
+
+.logo{
+    font-size:30px;
+    font-weight:800;
+    color:#38bdf8;
+}
+
+.nav-links{
+    display:flex;
+    gap:25px;
+}
+
+.nav-links a{
+    text-decoration:none;
+    color:white;
+    font-weight:500;
+    transition:0.3s;
+}
+
+.nav-links a:hover{
+    color:#38bdf8;
+}
+
+/* HEADER */
+
+header{
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+    text-align:center;
+    padding:130px 20px 50px;
+}
+
+header img{
+    width:240px;
+    margin-bottom:25px;
+    animation:mengambang 3s infinite ease-in-out;
+}
+
+@keyframes mengambang{
+    0%{
+        transform:translateY(0px);
+    }
+    50%{
+        transform:translateY(-18px);
+    }
+    100%{
+        transform:translateY(0px);
+    }
+}
+
+header h1{
+    font-size:75px;
+    font-weight:800;
+    background:linear-gradient(to right,#38bdf8,#f472b6);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:20px;
+}
+
+header p{
+    max-width:900px;
+    line-height:2;
+    color:#dbeafe;
+    font-size:18px;
+}
+
+.btn{
+    margin-top:30px;
+    padding:16px 38px;
+    border:none;
+    border-radius:50px;
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    color:white;
+    font-size:18px;
+    font-weight:600;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.btn:hover{
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(56,189,248,0.5);
+}
+
+/* CONTAINER */
+
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding-bottom:60px;
+}
+
+/* TITLE */
+
+.section-title{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.section-title h2{
+    font-size:50px;
+    color:#38bdf8;
+    margin-bottom:15px;
+}
+
+.section-title p{
+    color:#cbd5e1;
+}
+
+/* CARD */
+
+.card{
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(12px);
+    border-radius:30px;
+    padding:35px;
+    margin-bottom:40px;
+    transition:0.4s;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.card:hover{
+    transform:translateY(-10px);
+}
+
+.card-top{
+    display:flex;
+    align-items:center;
+    gap:18px;
+    margin-bottom:20px;
+}
+
+.number{
+    width:65px;
+    height:65px;
+    border-radius:50%;
+    background:linear-gradient(to right,#38bdf8,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:28px;
+    font-weight:700;
+}
+
+.card h2{
+    font-size:35px;
+    color:#38bdf8;
+}
+
+.card p{
+    line-height:2;
+    text-align:justify;
+    color:#f8fafc;
+    margin-bottom:18px;
+}
+
+.gambar{
+    width:100%;
+    border-radius:22px;
+    margin:25px 0;
+    box-shadow:0 10px 25px rgba(0,0,0,0.4);
+}
+
+/* LIST */
+
+.list{
+    margin-top:20px;
+}
+
+.list li{
+    list-style:none;
+    background:rgba(255,255,255,0.06);
+    border-left:5px solid #38bdf8;
+    padding:20px;
+    border-radius:18px;
+    margin-bottom:18px;
+    line-height:2;
+    transition:0.3s;
+}
+
+.list li:hover{
+    transform:translateX(8px);
+    background:rgba(255,255,255,0.1);
+}
+
+/* INFO BOX */
+
+.info-box{
+    background:rgba(56,189,248,0.1);
+    border:1px solid rgba(56,189,248,0.2);
+    padding:25px;
+    border-radius:20px;
+    margin-top:25px;
+}
+
+.info-box h3{
+    margin-bottom:12px;
+    color:#38bdf8;
+}
+
+/* ACCORDION */
+
+.accordion{
+    margin-top:25px;
+}
+
+.accordion-item{
+    background:rgba(255,255,255,0.05);
+    border-radius:15px;
+    margin-bottom:15px;
+    overflow:hidden;
+}
+
+.accordion-header{
+    padding:18px;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.3s;
+}
+
+.accordion-header:hover{
+    background:#2563eb;
+}
+
+.accordion-content{
+    max-height:0;
+    overflow:hidden;
+    transition:0.5s;
+    padding:0 18px;
+}
+
+.accordion-content p{
+    padding:15px 0;
+}
+
+/* QUIZ */
+
+.quiz{
+    margin-top:25px;
+}
+
+.option{
+    background:rgba(255,255,255,0.08);
+    padding:18px;
+    border-radius:15px;
+    margin-top:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.option:hover{
+    background:#2563eb;
+}
+
+.result{
+    margin-top:20px;
+    font-size:22px;
+    font-weight:bold;
+}
+
+/* NEXT */
+
+.next{
+    text-align:center;
+    margin-top:60px;
+}
+
+.next a{
+    text-decoration:none;
+}
+
+/* FOOTER */
+
+footer{
+    text-align:center;
+    padding:30px;
+    color:#cbd5e1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:900px){
+
+    .navbar{
+        flex-direction:column;
+        gap:15px;
+    }
+
+    .nav-links{
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+
+    header h1{
+        font-size:50px;
+    }
+
+    .card h2{
+        font-size:28px;
+    }
+
+    header img{
+        width:180px;
+    }
+}
+
+</style>
+</head>
+<body>
+
+<!-- PROGRESS -->
+
+<div class="progress-container">
+    <div class="progress-bar" id="progressBar"></div>
+</div>
+
+<!-- NAVBAR -->
+
+<div class="navbar">
+
+    <div class="logo">
+        STRENGTH
+    </div>
+
+    <div class="nav-links">
+        <a href="#materi1">Pengertian</a>
+        <a href="#materi2">Prinsip</a>
+        <a href="#materi3">Kontraksi</a>
+        <a href="#materi4">Komponen</a>
+        <a href="#materi5">Manfaat</a>
+        <a href="#quiz">Quiz</a>
+    </div>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+    <img src="https://cdn-icons-png.flaticon.com/512/3043/3043888.png">
+
+    <h1>STRENGTH TRAINING</h1>
+
+    <p>
+        Pelajari konsep latihan kekuatan secara lengkap, menarik, dan interaktif.
+        Materi ini membahas pengertian strength training, prinsip-prinsip latihan,
+        mekanisme kontraksi otot, komponen kebugaran jasmani, hingga manfaat latihan
+        kekuatan bagi kesehatan tubuh.
+    </p>
+
+    <a href="#materi1">
+        <button class="btn">
+            Mulai Belajar
+        </button>
+    </a>
+
+</header>
+
+<!-- CONTAINER -->
+
+<div class="container">
+
+    <div class="section-title">
+
+        <h2>Materi Strength Training</h2>
+
+        <p>
+            Materi lengkap mengenai latihan kekuatan dalam pendidikan jasmani dan olahraga.
+        </p>
+
+    </div>
+
+    <!-- MATERI 1 -->
+
+    <div class="card" id="materi1">
+
+        <div class="card-top">
+
+            <div class="number">1</div>
+
+            <h2>Pengertian Latihan Kekuatan (Strength Training)</h2>
+
+        </div>
+
+        <img class="gambar" src="https://images.unsplash.com/photo-1517836357463-d25dfeac3438?q=80&w=1200&auto=format&fit=crop">
+
+        <p>
+            Latihan kekuatan (strength training) adalah suatu bentuk aktivitas fisik yang dilakukan untuk meningkatkan kemampuan otot dalam menghasilkan tenaga saat melakukan gerakan atau aktivitas tertentu. Latihan ini dilakukan dengan memberikan beban atau tahanan kepada otot sehingga otot bekerja lebih keras dari biasanya.
+        </p>
+
+        <p>
+            Beban tersebut dapat berasal dari berat tubuh sendiri, alat olahraga, maupun benda lain yang digunakan sebagai media latihan. Dalam kehidupan sehari-hari, tubuh manusia selalu menggunakan kekuatan otot untuk melakukan berbagai aktivitas seperti berjalan, mengangkat barang, berlari, melompat, mendorong, dan menarik.
+        </p>
+
+        <p>
+            Oleh karena itu, kekuatan otot menjadi salah satu komponen penting dalam kebugaran jasmani dan kemampuan fisik seseorang. Strength training tidak hanya bertujuan membentuk otot agar terlihat lebih besar, tetapi juga membantu meningkatkan fungsi tubuh secara keseluruhan.
+        </p>
+
+        <p>
+            Latihan ini berperan penting dalam meningkatkan daya tahan tubuh, memperbaiki postur tubuh, menjaga kesehatan tulang dan sendi, serta meningkatkan kemampuan tubuh dalam melakukan aktivitas sehari-hari maupun olahraga.
+        </p>
+
+        <p>
+            Pada dasarnya, ketika seseorang melakukan latihan kekuatan, otot akan menerima tekanan atau beban tertentu. Tubuh kemudian akan beradaptasi terhadap tekanan tersebut dengan cara memperkuat jaringan otot sehingga kemampuan otot meningkat.
+        </p>
+
+        <p>
+            Strength training dapat dilakukan dengan berbagai metode latihan, mulai dari latihan sederhana tanpa alat hingga latihan menggunakan alat khusus di tempat kebugaran.
+        </p>
+
+        <div class="info-box">
+
+            <h3>Contoh Latihan Strength Training</h3>
+
+            <p>
+                • Push Up<br>
+                • Sit Up<br>
+                • Squat<br>
+                • Pull Up<br>
+                • Plank<br>
+                • Lunges<br>
+                • Angkat Beban Ringan
+            </p>
+
+        </div>
+
+    </div>
+
+    <!-- MATERI 2 -->
+
+    <div class="card" id="materi2">
+
+        <div class="card-top">
+
+            <div class="number">2</div>
+
+            <h2>Prinsip-Prinsip Strength Training</h2>
+
+        </div>
+
+        <img class="gambar" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=1200&auto=format&fit=crop">
+
+        <p>
+            Agar latihan kekuatan memberikan hasil yang maksimal dan aman dilakukan, terdapat beberapa prinsip dasar yang harus diperhatikan.
+        </p>
+
+        <ul class="list">
+
+            <li>
+                <b>Prinsip Overload</b><br><br>
+                Prinsip overload adalah prinsip latihan yang mengharuskan otot menerima beban yang lebih besar dari aktivitas biasanya agar otot berkembang menjadi lebih kuat.
+            </li>
+
+            <li>
+                <b>Prinsip Progressive</b><br><br>
+                Latihan dilakukan secara bertahap dari tingkat ringan menuju tingkat lebih berat sesuai kemampuan tubuh.
+            </li>
+
+            <li>
+                <b>Prinsip Konsistensi</b><br><br>
+                Strength training harus dilakukan secara rutin dan teratur agar hasil latihan dapat terlihat secara maksimal.
+            </li>
+
+            <li>
+                <b>Prinsip Recovery</b><br><br>
+                Tubuh membutuhkan waktu istirahat untuk memperbaiki dan memulihkan jaringan otot setelah latihan.
+            </li>
+
+            <li>
+                <b>Prinsip Spesifik</b><br><br>
+                Latihan harus sesuai dengan tujuan yang ingin dicapai dan fokus pada kelompok otot tertentu.
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MATERI 3 -->
+
+    <div class="card" id="materi3">
+
+        <div class="card-top">
+
+            <div class="number">3</div>
+
+            <h2>Mekanisme Kontraksi Otot dalam Latihan</h2>
+
+        </div>
+
+        <img class="gambar" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b?q=80&w=1200&auto=format&fit=crop">
+
+        <p>
+            Memahami bagaimana otot bekerja sangat penting dalam latihan kekuatan. Terdapat empat tipe kontraksi otot utama yang terjadi saat melakukan strength training.
+        </p>
+
+        <ul class="list">
+
+            <li>
+                <b>Isotonik</b><br><br>
+                Otot memendek pada saat terjadi peningkatan tegangan.
+            </li>
+
+            <li>
+                <b>Isometrik (Statis)</b><br><br>
+                Otot menegang tetapi tidak memanjang atau berubah bentuk.
+            </li>
+
+            <li>
+                <b>Eksentris</b><br><br>
+                Otot memanjang pada saat tegangan meningkat.
+            </li>
+
+            <li>
+                <b>Isokinetik</b><br><br>
+                Otot memendek melalui ruang gerak dengan kecepatan konstan.
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MATERI 4 -->
+
+    <div class="card" id="materi4">
+
+        <div class="card-top">
+
+            <div class="number">4</div>
+
+            <h2>Komponen Kebugaran Jasmani</h2>
+
+        </div>
+
+        <img class="gambar" src="https://images.unsplash.com/photo-1518611012118-696072aa579a?q=80&w=1200&auto=format&fit=crop">
+
+        <p>
+            Strength training memiliki hubungan erat dengan berbagai komponen kebugaran jasmani yang membantu meningkatkan kemampuan tubuh dalam aktivitas fisik.
+        </p>
+
+        <ul class="list">
+
+            <li>
+                <b>Kekuatan</b><br><br>
+                Kemampuan otot menghasilkan tenaga saat mengangkat atau menahan beban.
+            </li>
+
+            <li>
+                <b>Daya Tahan Otot</b><br><br>
+                Kemampuan otot bekerja dalam waktu lama tanpa cepat lelah.
+            </li>
+
+            <li>
+                <b>Kelenturan</b><br><br>
+                Kemampuan tubuh bergerak dengan ruang gerak luas.
+            </li>
+
+            <li>
+                <b>Komposisi Tubuh</b><br><br>
+                Membantu menambah massa otot dan mengurangi lemak tubuh.
+            </li>
+
+            <li>
+                <b>Keseimbangan dan Koordinasi</b><br><br>
+                Membantu tubuh bergerak lebih stabil dan teratur.
+            </li>
+
+        </ul>
+
+    </div>
+
+    <!-- MATERI 5 -->
+
+    <div class="card" id="materi5">
+
+        <div class="card-top">
+
+            <div class="number">5</div>
+
+            <h2>Fungsi dan Manfaat Strength Training</h2>
+
+        </div>
+
+        <img class="gambar" src="https://images.unsplash.com/photo-1517838277536-f5f99be501cd?q=80&w=1200&auto=format&fit=crop">
+
+        <p>
+            Strength training memiliki banyak manfaat bagi kesehatan tubuh dan kebugaran jasmani. Latihan ini tidak hanya penting bagi atlet tetapi juga pelajar dan masyarakat umum.
+        </p>
+
+        <ul class="list">
+
+            <li>Meningkatkan kekuatan otot</li>
+
+            <li>Meningkatkan kebugaran jasmani</li>
+
+            <li>Membantu membentuk postur tubuh</li>
+
+            <li>Mengurangi risiko cedera</li>
+
+            <li>Menjaga kesehatan tulang</li>
+
+            <li>Membantu mengontrol berat badan</li>
+
+            <li>Meningkatkan performa olahraga</li>
+
+            <li>Meningkatkan kepercayaan diri</li>
+
+            <li>Menjaga kesehatan mental</li>
+
+        </ul>
+
+        <!-- ACCORDION -->
+
+        <div class="accordion">
+
+            <div class="accordion-item">
+
+                <div class="accordion-header">
+                    Apa manfaat strength training?
+                </div>
+
+                <div class="accordion-content">
+
+                    <p>
+                        Strength training membantu meningkatkan kekuatan otot, menjaga kesehatan tubuh, meningkatkan metabolisme, serta meningkatkan kebugaran jasmani.
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="accordion-item">
+
+                <div class="accordion-header">
+                    Mengapa recovery penting?
+                </div>
+
+                <div class="accordion-content">
+
+                    <p>
+                        Recovery membantu pemulihan otot sehingga tubuh dapat berkembang lebih baik dan mengurangi risiko cedera.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- QUIZ -->
+
+    <div class="card" id="quiz">
+
+        <div class="card-top">
+
+            <div class="number">?</div>
+
+            <h2>Quiz Interaktif</h2>
+
+        </div>
+
+        <p>
+            Jawab pertanyaan berikut untuk menguji pemahamanmu tentang strength training.
+        </p>
+
+        <div class="quiz">
+
+            <div class="option" onclick="benar()">
+                Progressive Principle berarti penambahan beban dilakukan secara bertahap.
+            </div>
+
+            <div class="option" onclick="salah()">
+                Isometrik adalah gerakan dengan kecepatan konstan.
+            </div>
+
+            <div class="option" onclick="salah()">
+                Strength training tidak bermanfaat bagi kesehatan.
+            </div>
+
+            <div id="hasil" class="result"></div>
+
+        </div>
+
+    </div>
+
+    <!-- NEXT -->
+
+    <div class="next">
+
+        <a href="materi2.html">
+
+            <button class="btn">
+                Materi Selanjutnya →
+            </button>
+        </a>
+<a href="halamanmenu.html">
+
+            <button class="btn">
+                Menu
+            </button>
+        </a>
+    </div>
+
+</div>
+
+<!-- FOOTER -->
+
+<footer>
+    © 2026 Materi Strength Training | PJOK SMA
+</footer>
+
+<script>
+
+/* QUIZ */
+
+function benar(){
+
+    document.getElementById("hasil").innerHTML =
+    "✅ Benar! Progressive Principle berarti penambahan beban dilakukan secara bertahap.";
+
+}
+
+function salah(){
+
+    document.getElementById("hasil").innerHTML =
+    "❌ Jawaban kurang tepat, coba lagi!";
+
+}
+
+/* ACCORDION */
+
+const accordion = document.querySelectorAll(".accordion-header");
+
+accordion.forEach(item => {
+
+    item.addEventListener("click", function(){
+
+        const content = this.nextElementSibling;
+
+        if(content.style.maxHeight){
+
+            content.style.maxHeight = null;
+
+        }else{
+
+            content.style.maxHeight = content.scrollHeight + "px";
+
+        }
+
+    });
+
+});
+
+/* PROGRESS BAR */
+
+window.onscroll = function(){
+
+    let winScroll =
+    document.body.scrollTop || document.documentElement.scrollTop;
+
+    let height =
+    document.documentElement.scrollHeight -
+    document.documentElement.clientHeight;
+
+    let scrolled = (winScroll / height) * 100;
+
+    document.getElementById("progressBar").style.width =
+    scrolled + "%";
+
+};
+
+</script>
+
+</body>
+</html>

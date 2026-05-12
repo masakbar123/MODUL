@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Menu Modul</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#020617,#0f172a,#111827);
+    overflow-x:hidden;
+    color:white;
+    position:relative;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(160px);
+    top:-180px;
+    left:-180px;
+    opacity:0.5;
+    animation:gerak1 10s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ec4899;
+    border-radius:50%;
+    filter:blur(160px);
+    bottom:-180px;
+    right:-180px;
+    opacity:0.5;
+    animation:gerak2 12s infinite alternate;
+}
+
+@keyframes gerak1{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(80px);
+    }
+}
+
+@keyframes gerak2{
+    from{
+        transform:translateX(0px);
+    }
+    to{
+        transform:translateX(-80px);
+    }
+}
+
+/* CONTAINER */
+.container{
+    width:100%;
+    max-width:1300px;
+    position:relative;
+    z-index:2;
+}
+
+/* MAIN BOX */
+.main-box{
+    background:rgba(255,255,255,0.06);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    border-radius:40px;
+    padding:50px;
+    box-shadow:0 20px 50px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    margin-bottom:60px;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 24px;
+    border-radius:50px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.header h1{
+    font-size:80px;
+    line-height:1.1;
+    margin-bottom:25px;
+    font-weight:800;
+}
+
+.gradient{
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    max-width:850px;
+    margin:auto;
+    color:#d1d5db;
+    line-height:2;
+    font-size:17px;
+}
+
+/* MENU */
+.menu-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:30px;
+    justify-content:center;
+}
+
+/* CARD */
+.menu-card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    backdrop-filter:blur(15px);
+    border-radius:30px;
+    padding:35px 25px;
+    text-align:center;
+    text-decoration:none;
+    color:white;
+    transition:0.5s;
+    position:relative;
+    overflow:hidden;
+}
+
+.menu-card::before{
+    content:"";
+    position:absolute;
+    width:140px;
+    height:140px;
+    border-radius:50%;
+    background:rgba(56,189,248,0.12);
+    top:-50px;
+    right:-50px;
+}
+
+.menu-card:hover{
+    transform:translateY(-12px) scale(1.03);
+    background:linear-gradient(135deg,#2563eb,#06b6d4);
+    box-shadow:0 20px 40px rgba(37,99,235,0.4);
+}
+
+.icon-box{
+    width:85px;
+    height:85px;
+    margin:auto;
+    margin-bottom:25px;
+    border-radius:25px;
+    background:rgba(255,255,255,0.1);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-size:35px;
+}
+
+.menu-card h2{
+    font-size:24px;
+    margin-bottom:15px;
+}
+
+.menu-card p{
+    color:#dbe4f0;
+    line-height:1.8;
+    font-size:14px;
+}
+
+/* FOOTER */
+.footer{
+    text-align:center;
+    margin-top:50px;
+    color:#94a3b8;
+    font-size:14px;
+}
+
+/* RESPONSIVE */
+@media(max-width:1000px){
+
+    .menu-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+}
+
+@media(max-width:700px){
+
+    .main-box{
+        padding:35px 20px;
+    }
+
+    .header h1{
+        font-size:50px;
+    }
+
+    .header p{
+        font-size:15px;
+    }
+
+    .menu-grid{
+        grid-template-columns:1fr;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="main-box">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="badge">
+                MODUL PEMBELAJARAN PJOK
+            </div>
+
+            <h1>
+                <span class="gradient">MENU</span>
+            </h1>
+
+            <p>
+                Pilih menu pembelajaran di bawah ini untuk mempelajari materi,
+                berdiskusi, mengerjakan kuis, serta melihat penilaian dalam modul pembelajaran.
+            </p>
+
+        </div>
+
+        <!-- MENU -->
+        <div class="menu-grid">
+
+            <a href="halamanawal.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-file-lines"></i>
+                </div>
+
+                <h2>Deskripsi Singkat</h2>
+
+                <p>
+                    Penjelasan singkat mengenai isi dan tujuan modul pembelajaran.
+                </p>
+
+            </a>
+
+            <a href="Pendahuluan.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-book-open"></i>
+                </div>
+
+                <h2>Pendahuluan</h2>
+
+                <p>
+                    Memahami latar belakang dan pentingnya materi pembelajaran.
+                </p>
+
+            </a>
+
+            <a href="materi1.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-dumbbell"></i>
+                </div>
+
+                <h2>Materi</h2>
+
+                <p>
+                    Materi pembelajaran lengkap mengenai strength training.
+                </p>
+
+            </a>
+
+            <a href="forumdiskusi.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-comments"></i>
+                </div>
+
+                <h2>Forum Diskusi</h2>
+
+                <p>
+                    Tempat berdiskusi dan bertukar pendapat mengenai materi.
+                </p>
+
+            </a>
+
+            <a href="kuis.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-circle-question"></i>
+                </div>
+
+                <h2>Kuis</h2>
+
+                <p>
+                    Kerjakan soal latihan untuk mengukur pemahaman materi.
+                </p>
+
+            </a>
+
+            <a href="penilaian.html" class="menu-card">
+
+                <div class="icon-box">
+                    <i class="fa-solid fa-chart-line"></i>
+                </div>
+
+                <h2>Penilaian</h2>
+
+                <p>
+                    Menampilkan hasil evaluasi dan capaian pembelajaran peserta didik.
+                </p>
+
+            </a>
+
+        </div>
+
+        <!-- FOOTER -->
+        <div class="footer">
+            © 2026 Modul Pembelajaran PJOK
+        </div>
+
+    </div>
+
+</div>
+
+</body>
+</html>
+
+ 

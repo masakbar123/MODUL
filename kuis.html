@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kuis Strength Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    overflow-x:hidden;
+}
+
+/* AKSEN BACKGROUND */
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(180px);
+    top:-200px;
+    left:-150px;
+    opacity:.4;
+    z-index:-2;
+    animation:move1 8s infinite alternate;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ec4899;
+    filter:blur(180px);
+    bottom:-200px;
+    right:-150px;
+    opacity:.4;
+    z-index:-2;
+    animation:move2 10s infinite alternate;
+}
+
+@keyframes move1{
+    to{transform:translate(100px,80px);}
+}
+@keyframes move2{
+    to{transform:translate(-100px,-80px);}
+}
+
+/* CENTER CARD */
+body{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+/* CARD */
+.card{
+    width:92%;
+    max-width:720px;
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(12px);
+    padding:30px;
+    border-radius:28px;
+    box-shadow:0 10px 25px rgba(0,0,0,.35);
+    text-align:center;
+    animation:fade .5s ease;
+}
+
+@keyframes fade{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+    color:#38bdf8;
+    margin-bottom:10px;
+}
+
+/* PROGRESS */
+.progress{
+    height:10px;
+    background:rgba(255,255,255,.1);
+    border-radius:20px;
+    overflow:hidden;
+    margin:15px 0;
+}
+
+.bar{
+    height:100%;
+    width:0%;
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    transition:.3s;
+}
+
+/* SOAL */
+.soal{
+    font-size:18px;
+    font-weight:600;
+    margin:20px 0;
+    line-height:1.6;
+}
+
+/* BUTTON */
+.btn{
+    width:100%;
+    padding:12px;
+    margin:8px 0;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    font-size:15px;
+    background:rgba(255,255,255,.08);
+    color:white;
+    transition:.3s;
+}
+
+.btn:hover{
+    background:rgba(56,189,248,.2);
+    transform:scale(1.02);
+}
+
+/* ANSWER STATUS */
+.correct{
+    background:#22c55e !important;
+}
+
+.wrong{
+    background:#ef4444 !important;
+}
+
+/* RESULT */
+#hasil{
+    font-size:22px;
+    font-weight:700;
+    margin-top:15px;
+}
+
+.feedback{
+    margin-top:8px;
+}
+
+/* HOME BUTTON */
+.home-btn{
+    display:none;
+    margin-top:20px;
+    padding:12px 20px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    font-weight:600;
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    color:white;
+    transition:.3s;
+}
+
+.home-btn:hover{
+    transform:scale(1.05);
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="card">
+    <h2>💪 Kuis Strength Training</h2>
+
+    <div class="progress">
+        <div class="bar" id="bar"></div>
+    </div>
+
+    <div id="quiz"></div>
+    <div id="hasil"></div>
+    <div id="feedback" class="feedback"></div>
+
+    <button class="home-btn" id="homeBtn"
+        onclick="window.location.href='halamanmenu.html'">
+        🏠 Home
+    </button>
+</div>
+
+<script>
+const soal = [
+{q:"Strength training adalah latihan untuk meningkatkan kekuatan dan massa otot tubuh melalui beban atau berat badan sendiri.", a:["Latihan kelenturan","Latihan kekuatan otot","Latihan tidur","Latihan santai"], k:1},
+{q:"Push up melatih otot bagian...", a:["Dada dan lengan","Kaki","Mata","Leher"], k:0},
+{q:"Squat fokus melatih otot...", a:["Kaki dan pinggul","Wajah","Mata","Tangan"], k:0},
+{q:"Sit up berguna untuk melatih otot...", a:["Perut","Kaki","Telinga","Jari"], k:0},
+{q:"Pull up melatih kekuatan...", a:["Punggung dan lengan","Kaki","Mata","Hidung"], k:0},
+{q:"Bodyweight training berarti...", a:["Tanpa alat","Dengan mobil","Dengan komputer","Dengan motor"], k:0},
+{q:"Bench press menggunakan alat...", a:["Barbell","Bola","Kursi","Air"], k:0},
+{q:"Deadlift melatih otot...", a:["Punggung dan kaki","Mata","Telinga","Hidung"], k:0},
+{q:"Plank melatih...", a:["Core","Kaki","Wajah","Tangan saja"], k:0},
+{q:"Warm up dilakukan untuk...", a:["Pemanasan","Tidur","Makan","Duduk"], k:0},
+{q:"Cool down berguna untuk...", a:["Pendinginan","Latihan berat","Sprint","Angkat beban"], k:0},
+{q:"Latihan harus dilakukan secara...", a:["Rutin","Jarang","Tidak pernah","Sekali"], k:0},
+{q:"Core adalah...", a:["Otot inti","Tulang","Kulit","Rambut"], k:0},
+{q:"Squat melatih otot...", a:["Kaki","Mata","Telinga","Hidung"], k:0},
+{q:"Push up melatih...", a:["Dada","Kaki","Jari","Wajah"], k:0},
+{q:"Nutrisi penting untuk...", a:["Pemulihan","Sakit","Cedera","Lemah"], k:0},
+{q:"Istirahat membantu...", a:["Pemulihan otot","Cedera","Lari","Lemah"], k:0},
+{q:"Cardio fokus pada...", a:["Daya tahan","Kekuatan","Tidur","Makan"], k:0},
+{q:"Pull up membutuhkan kekuatan...", a:["Punggung","Kaki","Mata","Hidung"], k:0},
+{q:"Latihan konsisten akan...", a:["Meningkatkan kekuatan","Melemahkan tubuh","Menghilangkan energi","Membuat sakit"], k:0}
+];
+
+let index = 0;
+let skor = 0;
+
+const quiz = document.getElementById("quiz");
+const hasil = document.getElementById("hasil");
+const feedback = document.getElementById("feedback");
+const homeBtn = document.getElementById("homeBtn");
+const bar = document.getElementById("bar");
+
+function shuffle(arr){
+    return arr.sort(()=>Math.random()-0.5);
+}
+
+function tampilSoal(){
+    if(index >= soal.length){
+        quiz.innerHTML = "";
+        hasil.innerHTML = `🏆 Skor kamu: ${skor} / ${soal.length}`;
+
+        feedback.innerHTML = skor >= 12 
+        ? "🎉 SELAMAT! Kamu LULUS!"
+        : "❌ Coba lagi! Minimal benar 12 soal.";
+
+        homeBtn.style.display = "block";
+        return;
+    }
+
+    let s = soal[index];
+    let opsiAcak = shuffle([...s.a]);
+    let jawabanBenar = opsiAcak.indexOf(s.a[s.k]);
+
+    quiz.innerHTML = `
+        <div class="soal">${index+1}. ${s.q}</div>
+        ${opsiAcak.map((opsi,i)=>`
+            <button class="btn" onclick="jawab(${i},${jawabanBenar})">
+                ${String.fromCharCode(65+i)}. ${opsi}
+            </button>
+        `).join("")}
+    `;
+
+    bar.style.width = ((index/soal.length)*100)+"%";
+}
+
+function jawab(pilihan, benar){
+    let buttons = document.querySelectorAll(".btn");
+
+    buttons.forEach((btn,i)=>{
+        btn.disabled = true;
+        if(i === benar) btn.classList.add("correct");
+        if(i === pilihan && pilihan !== benar) btn.classList.add("wrong");
+    });
+
+    if(pilihan === benar) skor++;
+
+    setTimeout(()=>{
+        index++;
+        tampilSoal();
+    },800);
+}
+
+tampilSoal();
+</script>
+
+</body>
+</html>

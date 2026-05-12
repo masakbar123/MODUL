@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anatomi dan Otot Tubuh</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:white;
+overflow-x:hidden;
+}
+
+/* BACKGROUND */
+
+body::before{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#2563eb;
+filter:blur(180px);
+top:-200px;
+left:-150px;
+opacity:.4;
+z-index:-2;
+animation:move1 8s infinite alternate;
+}
+
+body::after{
+content:'';
+position:fixed;
+width:500px;
+height:500px;
+background:#ec4899;
+filter:blur(180px);
+bottom:-200px;
+right:-150px;
+opacity:.4;
+z-index:-2;
+animation:move2 10s infinite alternate;
+}
+
+@keyframes move1{
+to{transform:translate(100px,80px);}
+}
+@keyframes move2{
+to{transform:translate(-100px,-80px);}
+}
+
+/* PROGRESS */
+
+.progress{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:7px;
+background:rgba(255,255,255,.1);
+z-index:999;
+}
+.bar{
+height:100%;
+width:0%;
+background:linear-gradient(to right,#38bdf8,#ec4899);
+}
+
+/* NAV */
+
+nav{
+position:fixed;
+top:7px;
+left:0;
+width:100%;
+padding:18px 8%;
+display:flex;
+justify-content:space-between;
+align-items:center;
+background:rgba(15,23,42,.8);
+backdrop-filter:blur(10px);
+z-index:998;
+}
+
+.logo{
+font-size:30px;
+font-weight:800;
+color:#38bdf8;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin-left:18px;
+font-weight:500;
+transition:.3s;
+}
+nav a:hover{
+color:#38bdf8;
+}
+
+/* HEADER */
+
+header{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:120px 20px;
+}
+
+header img{
+width:220px;
+animation:float 3s infinite ease-in-out;
+}
+
+@keyframes float{
+50%{transform:translateY(-18px);}
+}
+
+header h1{
+font-size:65px;
+font-weight:800;
+background:linear-gradient(to right,#38bdf8,#ec4899);
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+margin:25px 0;
+}
+
+header p{
+max-width:900px;
+line-height:2;
+font-size:18px;
+color:#dbeafe;
+}
+
+.btn{
+margin-top:30px;
+padding:16px 35px;
+border:none;
+border-radius:50px;
+background:linear-gradient(to right,#38bdf8,#ec4899);
+color:white;
+font-size:18px;
+cursor:pointer;
+font-weight:600;
+transition:.3s;
+}
+
+.btn:hover{
+transform:scale(1.08);
+box-shadow:0 0 20px #38bdf8;
+}
+
+/* CONTAINER */
+
+.container{
+width:90%;
+max-width:1200px;
+margin:auto;
+padding-bottom:60px;
+}
+
+/* CARD */
+
+.card{
+background:rgba(255,255,255,.07);
+border:1px solid rgba(255,255,255,.1);
+backdrop-filter:blur(12px);
+padding:35px;
+border-radius:28px;
+margin-bottom:40px;
+transition:.4s;
+box-shadow:0 10px 25px rgba(0,0,0,.35);
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card h2{
+font-size:35px;
+color:#38bdf8;
+margin-bottom:18px;
+}
+
+.card h3{
+margin-top:20px;
+color:#f472b6;
+}
+
+.card p{
+line-height:2;
+text-align:justify;
+margin-bottom:15px;
+color:#f8fafc;
+}
+
+.gambar{
+width:100%;
+border-radius:20px;
+margin:20px 0;
+box-shadow:0 10px 20px rgba(0,0,0,.4);
+}
+
+ul{
+margin-top:15px;
+}
+
+li{
+list-style:none;
+background:rgba(255,255,255,.06);
+padding:18px;
+margin-bottom:15px;
+border-left:5px solid #38bdf8;
+border-radius:15px;
+transition:.3s;
+line-height:1.9;
+}
+
+li:hover{
+transform:translateX(8px);
+background:rgba(255,255,255,.1);
+}
+
+/* ACCORDION */
+
+.accordion{
+margin-top:20px;
+}
+
+.acc-btn{
+background:rgba(255,255,255,.08);
+padding:18px;
+border-radius:15px;
+cursor:pointer;
+margin-bottom:10px;
+font-weight:600;
+transition:.3s;
+}
+
+.acc-btn:hover{
+background:#2563eb;
+}
+
+.acc-content{
+max-height:0;
+overflow:hidden;
+transition:.5s;
+padding:0 15px;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+padding:35px;
+color:#cbd5e1;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+header h1{font-size:42px;}
+.card h2{font-size:28px;}
+nav{flex-direction:column;}
+}
+
+</style>
+</head>
+<body>
+
+<div class="progress"><div class="bar" id="bar"></div></div>
+
+<nav>
+<div class="logo">ANATOMI</div>
+<div>
+<a href="#pengertian">Pengertian</a>
+<a href="#jenis">Jenis Otot</a>
+<a href="#kelompok">Kelompok Otot</a>
+<a href="#kesimpulan">Kesimpulan</a>
+</div>
+</nav>
+
+<header>
+
+<img src="https://cdn-icons-png.flaticon.com/512/2964/2964514.png">
+
+<h1>ANATOMI DAN OTOT TUBUH</h1>
+
+<p>
+Pelajari struktur tubuh manusia dan hubungan sistem otot dalam strength training secara lengkap, menarik, interaktif, dan mudah dipahami.
+</p>
+
+<a href="#pengertian">
+<button class="btn">Mulai Belajar</button>
+</a>
+
+</header>
+
+<div class="container">
+
+<div class="card" id="pengertian">
+
+<h2>Pengertian Anatomi Tubuh</h2>
+
+<img class="gambar" src="https://images.unsplash.com/photo-1571019614242-c5c5dee9f50b">
+
+<p>
+Anatomi tubuh adalah ilmu yang mempelajari susunan dan struktur tubuh manusia, termasuk letak, bentuk, serta hubungan antarbagian tubuh. Dalam olahraga dan strength training, pemahaman tentang anatomi tubuh sangat penting karena membantu seseorang mengetahui bagaimana tubuh bekerja saat bergerak dan berlatih.
+</p>
+
+<p>
+Tubuh manusia terdiri dari berbagai sistem yang saling bekerja sama, seperti sistem rangka, sistem otot, sistem saraf, dan sistem peredaran darah. Dari semua sistem tersebut, sistem otot memiliki peran yang sangat besar dalam aktivitas fisik dan latihan kekuatan.
+</p>
+
+<p>
+Ketika seseorang melakukan latihan seperti push up, squat, atau plank, tubuh sebenarnya sedang mengaktifkan berbagai kelompok otot secara bersamaan. Oleh karena itu, memahami anatomi dan fungsi otot membantu seseorang melakukan latihan dengan teknik yang benar sehingga latihan menjadi lebih efektif dan aman.
+</p>
+
+</div>
+
+<div class="card">
+
+<h2>Pengertian Otot</h2>
+
+<p>
+Otot adalah jaringan dalam tubuh manusia yang memiliki kemampuan untuk berkontraksi dan berelaksasi sehingga menghasilkan gerakan. Otot bekerja dengan cara menarik tulang melalui bantuan tendon sehingga tubuh dapat bergerak.
+</p>
+
+<p>
+Otot merupakan salah satu bagian penting dalam sistem gerak manusia. Tanpa otot, tubuh tidak dapat melakukan aktivitas seperti berjalan, berlari, melompat, mengangkat benda, maupun melakukan gerakan olahraga.
+</p>
+
+<p>
+Di dalam tubuh manusia terdapat lebih dari 600 otot yang tersebar di seluruh tubuh. Otot bekerja sama dengan tulang dan sendi untuk menghasilkan berbagai macam gerakan. Selain membantu gerakan tubuh, otot juga memiliki fungsi lain seperti:
+</p>
+
+<ul>
+<li>Menjaga postur tubuh</li>
+<li>Menjaga keseimbangan</li>
+<li>Melindungi organ tubuh</li>
+<li>Menghasilkan panas tubuh</li>
+<li>Membantu proses pernapasan dan peredaran darah</li>
+</ul>
+
+</div>
+
+<div class="card" id="jenis">
+
+<h2>Jenis-Jenis Otot Manusia</h2>
+
+<div class="accordion">
+
+<div class="acc-btn">1. Otot Rangka</div>
+<div class="acc-content">
+<p>
+Otot rangka adalah otot yang menempel pada tulang dan berfungsi membantu pergerakan tubuh. Otot ini disebut juga otot sadar karena dapat digerakkan sesuai kehendak manusia.
+
+Otot rangka memiliki bentuk panjang dan tersusun atas serat-serat otot yang kuat. Jenis otot ini merupakan otot yang paling banyak digunakan dalam aktivitas olahraga dan strength training.
+</p>
+
+<p>
+Ciri-ciri otot rangka:
+
+Menempel pada tulang,
+Bekerja secara sadar,
+Memiliki garis-garis melintang,
+Dapat berkontraksi dengan cepat,
+Mudah mengalami kelelahan.
+</p>
+
+<p>
+Contoh:
+
+Otot lengan,
+Otot kaki,
+Otot dada,
+Otot perut.
+</p>
+
+<p>
+Dalam latihan kekuatan, hampir semua gerakan melibatkan otot rangka.
+</p>
+</div>
+
+<div class="acc-btn">2. Otot Polos</div>
+<div class="acc-content">
+<p>
+Otot polos adalah otot yang bekerja secara otomatis tanpa disadari manusia. Otot ini terdapat pada organ-organ dalam tubuh.
+</p>
+
+<p>
+Ciri-ciri otot polos:
+
+Bekerja tidak sadar
+Bentuk gelendong
+Tidak memiliki garis melintang
+Bekerja lambat tetapi tahan lama
+</p>
+
+<P>
+Contoh letak:
+
+Lambung
+Usus
+Pembuluh darah
+</P>
+
+<P>
+Meskipun tidak secara langsung dilatih dalam strength training, otot polos tetap penting karena membantu kerja organ tubuh selama aktivitas fisik.
+</P>
+
+</div>
+
+<div class="acc-btn">3. Otot Jantung</div>
+<div class="acc-content">
+<p>
+Otot jantung adalah otot khusus yang hanya terdapat pada jantung. Otot ini bekerja terus-menerus tanpa berhenti untuk memompa darah ke seluruh tubuh.
+</p>
+
+<p>
+ Ciri-ciri otot jantung:
+
+Bekerja otomatis
+Memiliki garis melintang
+Sangat kuat dan tahan lelah
+Berkontraksi secara ritmis
+</p>
+
+<P>
+Strength training membantu meningkatkan kerja jantung karena latihan fisik membuat sistem peredaran darah bekerja lebih baik.
+</P>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="card" id="kelompok">
+
+<h2>Kelompok Otot Utama dalam Strength Training</h2>
+
+<ul>
+<li><b>Otot Dada:</b> Otot dada merupakan kelompok otot besar yang terletak di bagian depan dada. Otot ini berfungsi membantu gerakan mendorong, mengangkat, dan menekan.
+
+Otot dada sangat penting dalam berbagai aktivitas olahraga karena membantu menghasilkan kekuatan tubuh bagian atas..</li>
+<li><b>Otot Lengan:</b> Otot lengan memiliki peran penting dalam aktivitas mengangkat, menarik, dan menggenggam benda. Dalam strength training, otot lengan sering digunakan karena hampir semua latihan tubuh bagian atas melibatkan lengan.</li>
+<li><b>Otot Perut:</b>Otot perut merupakan kelompok otot inti tubuh (core muscles) yang berfungsi menjaga keseimbangan dan stabilitas tubuh.
+
+Otot perut sangat penting karena hampir semua gerakan tubuh melibatkan otot inti.</li>
+<li><b>Otot Punggung:</b> Otot punggung adalah kelompok otot besar yang terletak di bagian belakang tubuh. Otot ini memiliki fungsi penting dalam menjaga postur tubuh dan membantu gerakan menarik.</li>
+<li><b>Otot Kaki:</b> Otot kaki merupakan kelompok otot terbesar dalam tubuh manusia. Otot ini berfungsi menopang berat badan dan membantu pergerakan tubuh.</li>
+</ul>
+
+</div>
+
+<div class="card">
+
+<h2>Hubungan Otot dengan Strength Training</h2>
+
+<p>
+Dalam strength training, otot bekerja dengan cara berkontraksi saat menerima beban latihan. Ketika latihan dilakukan secara rutin, serat-serat otot akan mengalami penyesuaian sehingga otot menjadi lebih kuat, lebih tahan lama, koordinasi gerakan meningkat, dan tubuh menjadi lebih stabil.
+</p>
+
+</div>
+
+<div class="card" id="kesimpulan">
+
+<h2>Kesimpulan</h2>
+
+<p>
+Anatomi tubuh dan sistem otot memiliki peran yang sangat penting dalam strength training. Otot merupakan jaringan tubuh yang membantu menghasilkan gerakan dan menjaga kestabilan tubuh. Dengan memahami fungsi dan cara kerja otot, seseorang dapat melakukan latihan strength training dengan lebih baik, aman, dan efektif sehingga kebugaran jasmani serta kesehatan tubuh dapat meningkat secara optimal.
+</p>
+
+<a href="materi3.html">
+<button class="btn">Materi Selanjutnya →</button>
+</a>
+<a href="halamanmenu.html">
+
+            <button class="btn">
+                Menu
+            </button>
+        </a>
+</div>
+
+</div>
+
+<footer>
+© 2026 Anatomi & Strength Training | PJOK SMA
+</footer>
+
+<script>
+
+/* ACCORDION */
+
+document.querySelectorAll(".acc-btn").forEach(btn=>{
+btn.addEventListener("click",()=>{
+let content=btn.nextElementSibling;
+content.style.maxHeight
+?content.style.maxHeight=null
+:content.style.maxHeight=content.scrollHeight+"px";
+});
+});
+
+/* PROGRESS */
+
+window.onscroll=function(){
+let winScroll=document.body.scrollTop||document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+let scrolled=(winScroll/height)*100;
+document.getElementById("bar").style.width=scrolled+"%";
+};
+
+</script>
+
+</body>
+</html>

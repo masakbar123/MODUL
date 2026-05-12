@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Modul Strength Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#020617,#0f172a,#111827);
+    color:white;
+    min-height:100vh;
+    overflow-x:hidden;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+}
+
+/* BACKGROUND */
+body::before{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#2563eb;
+    border-radius:50%;
+    filter:blur(140px);
+    top:-120px;
+    left:-120px;
+    opacity:0.4;
+    animation:gerak1 10s infinite alternate;
+}
+
+body::after{
+    content:"";
+    position:fixed;
+    width:450px;
+    height:450px;
+    background:#ec4899;
+    border-radius:50%;
+    filter:blur(140px);
+    bottom:-120px;
+    right:-120px;
+    opacity:0.4;
+    animation:gerak2 12s infinite alternate;
+}
+
+@keyframes gerak1{
+    from{
+        transform:translateY(0px);
+    }
+    to{
+        transform:translateY(80px);
+    }
+}
+
+@keyframes gerak2{
+    from{
+        transform:translateX(0px);
+    }
+    to{
+        transform:translateX(-80px);
+    }
+}
+
+/* CONTAINER */
+.container{
+    width:100%;
+    max-width:1100px;
+    position:relative;
+    z-index:2;
+}
+
+/* MAIN BOX */
+.main-box{
+    background:rgba(255,255,255,0.07);
+    border:1px solid rgba(255,255,255,0.1);
+    backdrop-filter:blur(18px);
+    border-radius:35px;
+    overflow:hidden;
+    box-shadow:0 15px 40px rgba(0,0,0,0.4);
+}
+
+/* HEADER */
+.header{
+    text-align:center;
+    padding:50px 40px 30px;
+}
+
+.badge{
+    display:inline-block;
+    padding:10px 24px;
+    border-radius:50px;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    color:#cbd5e1;
+    font-size:14px;
+    margin-bottom:25px;
+    letter-spacing:1px;
+}
+
+.header h1{
+    font-size:65px;
+    font-weight:800;
+    margin-bottom:20px;
+    line-height:1.1;
+}
+
+.gradient{
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+}
+
+.header p{
+    max-width:850px;
+    margin:auto;
+    color:#d1d5db;
+    line-height:2;
+    font-size:17px;
+}
+
+/* BUTTON */
+.buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+    padding:25px 20px 35px;
+}
+
+.tab-btn{
+    padding:15px 30px;
+    border:none;
+    border-radius:50px;
+    background:rgba(255,255,255,0.08);
+    color:white;
+    cursor:pointer;
+    font-weight:600;
+    transition:0.4s;
+    font-size:15px;
+}
+
+.tab-btn:hover{
+    transform:translateY(-5px);
+    background:linear-gradient(to right,#2563eb,#06b6d4);
+}
+
+.active{
+    background:linear-gradient(to right,#2563eb,#06b6d4);
+}
+
+/* CONTENT */
+.content{
+    padding:0 40px 45px;
+}
+
+.tab-content{
+    display:none;
+    animation:fade 0.6s ease;
+}
+
+.active-content{
+    display:block;
+}
+
+.card{
+    background:rgba(255,255,255,0.05);
+    border:1px solid rgba(255,255,255,0.08);
+    border-radius:30px;
+    padding:40px;
+    line-height:2;
+}
+
+.card h2{
+    font-size:38px;
+    margin-bottom:25px;
+    color:#38bdf8;
+}
+
+.card p{
+    color:#dbe4f0;
+    text-align:justify;
+    margin-bottom:18px;
+}
+
+/* LIST */
+.list{
+    margin-top:20px;
+}
+
+.list-item{
+    display:flex;
+    gap:20px;
+    align-items:flex-start;
+    margin-bottom:20px;
+    background:rgba(255,255,255,0.04);
+    padding:20px;
+    border-radius:20px;
+    transition:0.4s;
+}
+
+.list-item:hover{
+    transform:translateX(10px);
+    background:rgba(255,255,255,0.08);
+}
+
+.number{
+    width:45px;
+    height:45px;
+    min-width:45px;
+    border-radius:50%;
+    background:linear-gradient(to right,#38bdf8,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+/* NAVIGATION */
+.navigation{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    margin-top:35px;
+    gap:15px;
+    flex-wrap:wrap;
+}
+
+.nav-btn{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    padding:14px 25px;
+    border-radius:50px;
+    text-decoration:none;
+    color:white;
+    background:rgba(255,255,255,0.08);
+    border:1px solid rgba(255,255,255,0.1);
+    transition:0.4s;
+    font-weight:600;
+}
+
+.nav-btn:hover{
+    transform:translateY(-5px);
+    background:linear-gradient(to right,#2563eb,#06b6d4);
+    box-shadow:0 10px 25px rgba(37,99,235,0.4);
+}
+
+/* ANIMATION */
+@keyframes fade{
+    from{
+        opacity:0;
+        transform:translateY(20px);
+    }
+    to{
+        opacity:1;
+        transform:translateY(0px);
+    }
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+
+    .header h1{
+        font-size:42px;
+    }
+
+    .header p{
+        font-size:15px;
+    }
+
+    .content{
+        padding:0 20px 30px;
+    }
+
+    .card{
+        padding:25px;
+    }
+
+    .card h2{
+        font-size:30px;
+    }
+
+    .tab-btn{
+        width:100%;
+    }
+
+    .navigation{
+        flex-direction:column;
+    }
+
+    .nav-btn{
+        width:100%;
+        justify-content:center;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="main-box">
+
+        <!-- HEADER -->
+        <div class="header">
+
+            <div class="badge">
+                MODUL PJOK • STRENGTH TRAINING
+            </div>
+
+            <h1>
+                <span class="gradient">Strength Training</span>
+            </h1>
+
+            <p>
+                Membangun tubuh yang kuat bukan hanya untuk olahraga,
+                tetapi juga untuk menjaga kesehatan, meningkatkan kebugaran,
+                dan membuat aktivitas sehari-hari terasa lebih ringan serta lebih bertenaga.
+            </p>
+
+        </div>
+
+        <!-- BUTTON -->
+        <div class="buttons">
+
+            <button class="tab-btn active" onclick="showContent('tujuan', this)">
+                Tujuan Pembelajaran
+            </button>
+
+            <button class="tab-btn" onclick="showContent('deskripsi', this)">
+                Deskripsi Singkat
+            </button>
+
+            <button class="tab-btn" onclick="showContent('petunjuk', this)">
+                Petunjuk Penggunaan Modul
+            </button>
+
+        </div>
+
+        <!-- CONTENT -->
+        <div class="content">
+
+            <!-- TUJUAN -->
+            <div class="tab-content active-content" id="tujuan">
+
+                <div class="card">
+
+                    <h2>Tujuan Pembelajaran</h2>
+
+                    <div class="list">
+
+                        <div class="list-item">
+                            <div class="number">1</div>
+                            <div>
+                                Memahami pengertian strength training atau latihan kekuatan dalam kebugaran jasmani.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">2</div>
+                            <div>
+                                Mempraktikkan gerakan dasar strength training sesuai teknik yang tepat dan aman.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">3</div>
+                            <div>
+                                Menganalisis pengaruh latihan kekuatan terhadap peningkatan performa olahraga dan aktivitas sehari-hari.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- NAVIGATION -->
+                    <div class="navigation">
+
+                        <a href="halamanmenu.html" class="nav-btn">
+                            <i class="fa-solid fa-house"></i>
+                            Menu
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- DESKRIPSI -->
+            <div class="tab-content" id="deskripsi">
+
+                <div class="card">
+
+                    <h2>Deskripsi Singkat</h2>
+
+                    <p>
+                        Kebugaran jasmani adalah modal utama kita dalam menjalani aktivitas sehari-hari. 
+                        Bagi peserta didik, tubuh yang bugar membantu meningkatkan konsentrasi belajar, 
+                        menjaga fokus, dan membuat aktivitas sekolah terasa lebih ringan. 
+                        Sementara itu, bagi pendidik, kebugaran memberikan energi dan semangat 
+                        untuk membimbing proses pembelajaran secara maksimal.
+                    </p>
+
+                    <p>
+                        Secara sederhana, kebugaran jasmani dapat diartikan sebagai kemampuan tubuh 
+                        dalam menyelesaikan tugas sehari-hari tanpa mengalami kelelahan yang berlebihan. 
+                        Tubuh yang bugar juga mampu bekerja secara lebih efisien sehingga masih memiliki 
+                        tenaga untuk melakukan aktivitas lain maupun menikmati waktu luang.
+                    </p>
+
+                    <p>
+                        Dalam modul ini, pembelajaran akan difokuskan pada 
+                        <b>Strength Training (Latihan Kekuatan)</b>. 
+                        Latihan kekuatan bukan hanya bertujuan membentuk otot, 
+                        tetapi juga membangun fondasi tubuh agar lebih kuat, stabil, 
+                        dan memiliki daya tahan yang lebih baik sehingga kualitas hidup menjadi lebih sehat dan aktif.
+                    </p>
+
+                    <!-- NAVIGATION -->
+                    <div class="navigation">
+
+                        <a href="halamanmenu.html" class="nav-btn">
+                            <i class="fa-solid fa-house"></i>
+                            Menu
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- PETUNJUK -->
+            <div class="tab-content" id="petunjuk">
+
+                <div class="card">
+
+                    <h2>Petunjuk Penggunaan Modul</h2>
+
+                    <div class="list">
+
+                        <div class="list-item">
+                            <div class="number">1</div>
+                            <div>
+                                Bacalah materi secara berurutan agar lebih mudah dipahami.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">2</div>
+                            <div>
+                                Perhatikan setiap contoh gerakan sebelum mempraktikkan latihan.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">3</div>
+                            <div>
+                                Lakukan latihan sesuai kemampuan tubuh dan tetap utamakan keselamatan.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">4</div>
+                            <div>
+                                Gunakan pakaian olahraga yang nyaman dan lakukan pemanasan terlebih dahulu.
+                            </div>
+                        </div>
+
+                        <div class="list-item">
+                            <div class="number">5</div>
+                            <div>
+                                Diskusikan dengan guru apabila terdapat materi atau gerakan yang belum dipahami.
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <!-- NAVIGATION -->
+                    <div class="navigation">
+
+                        <a href="halamanmenu.html" class="nav-btn">
+                            <i class="fa-solid fa-house"></i>
+                            Menu
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+function showContent(id, element){
+
+    let contents = document.querySelectorAll('.tab-content');
+    contents.forEach(content => {
+        content.classList.remove('active-content');
+    });
+
+    document.getElementById(id).classList.add('active-content');
+
+    let buttons = document.querySelectorAll('.tab-btn');
+    buttons.forEach(btn => {
+        btn.classList.remove('active');
+    });
+
+    element.classList.add('active');
+}
+
+</script>
+
+</body>
+</html>

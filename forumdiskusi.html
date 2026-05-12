@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Forum Diskusi Strength Training</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;700;800&display=swap" rel="stylesheet">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js"></script>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:'Poppins',sans-serif;
+}
+
+body{
+    background:#0f172a;
+    color:white;
+    min-height:100vh;
+}
+
+/* background glow */
+body::before{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#2563eb;
+    filter:blur(180px);
+    top:-200px;
+    left:-150px;
+    opacity:.4;
+    z-index:-2;
+}
+
+body::after{
+    content:'';
+    position:fixed;
+    width:500px;
+    height:500px;
+    background:#ec4899;
+    filter:blur(180px);
+    bottom:-200px;
+    right:-150px;
+    opacity:.4;
+    z-index:-2;
+}
+
+/* header */
+header{
+    text-align:center;
+    padding:25px;
+    font-size:22px;
+    font-weight:700;
+    color:#38bdf8;
+}
+
+/* container */
+.container{
+    max-width:900px;
+    margin:auto;
+    padding:20px;
+}
+
+/* form */
+.form-box{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    backdrop-filter:blur(12px);
+    padding:20px;
+    border-radius:20px;
+    margin-bottom:20px;
+}
+
+input,textarea{
+    width:100%;
+    padding:12px;
+    margin-top:10px;
+    border:none;
+    border-radius:12px;
+    outline:none;
+}
+
+/* button */
+button{
+    margin-top:10px;
+    padding:10px 15px;
+    border:none;
+    border-radius:12px;
+    cursor:pointer;
+    font-weight:600;
+    background:linear-gradient(to right,#38bdf8,#ec4899);
+    color:white;
+}
+
+/* post */
+.post{
+    background:rgba(255,255,255,.07);
+    border:1px solid rgba(255,255,255,.1);
+    padding:15px;
+    border-radius:20px;
+    margin-bottom:15px;
+}
+
+/* reply */
+.reply-box{
+    margin-top:10px;
+    padding-left:12px;
+    border-left:3px solid #38bdf8;
+}
+
+.reply-item{
+    margin-top:5px;
+    font-size:14px;
+}
+
+/* actions */
+.actions button{
+    margin-right:5px;
+    margin-top:8px;
+    font-size:12px;
+    padding:6px 10px;
+}
+
+.like{background:#22c55e;}
+.delete{background:#ef4444;}
+.reply-btn{background:#3b82f6;}
+
+.avatar{
+    width:40px;
+    height:40px;
+    border-radius:50%;
+    background:linear-gradient(45deg,#38bdf8,#ec4899);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    font-weight:700;
+}
+
+.user{
+    display:flex;
+    gap:10px;
+    align-items:center;
+}
+
+.text{
+    margin-top:10px;
+}
+
+.reply-input{
+    margin-top:10px;
+    display:none;
+}
+
+.reply-input input{
+    margin-top:5px;
+}
+
+</style>
+</head>
+
+<body>
+
+<header>💬 Forum Diskusi Strength Training</header>
+
+<div class="container">
+
+<div class="form-box">
+    <input type="text" id="name" placeholder="Nama kamu">
+    <textarea id="message" rows="4" placeholder="Tulis pesan..."></textarea>
+    <button onclick="addPost()">Kirim</button>
+</div>
+
+<div id="forum"></div>
+
+</div>
+
+<script>
+/* ================= SUPABASE SETUP ================= */
+const SUPABASE_URL = "https://bknzsithmwyuagkxdnwe.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImJrbnpzaXRobXd5dWFna3hkbndlIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg1ODA0OTUsImV4cCI6MjA5NDE1NjQ5NX0.ZibqVE9WgfWEjQnvNCF56bK_rN4sIADgRU2ENp5_QPs";
+
+const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+/* ================= LOAD POST ================= */
+async function loadPosts(){
+
+    let { data: posts } = await db
+    .from("forum_posts")
+    .select("*")
+    .order("id", { ascending:false });
+
+    let forum = document.getElementById("forum");
+    forum.innerHTML = "";
+
+    for(let p of posts){
+
+        let { data: replies } = await db
+        .from("forum_replies")
+        .select("*")
+        .eq("post_id", p.id);
+
+        forum.innerHTML += `
+        <div class="post">
+
+            <div class="user">
+                <div class="avatar">${p.name.charAt(0).toUpperCase()}</div>
+                <b>${p.name}</b>
+            </div>
+
+            <div class="text">${p.message}</div>
+            <div>❤️ ${p.likes}</div>
+
+            <div class="actions">
+                <button class="like" onclick="likePost(${p.id},${p.likes})">Like</button>
+                <button class="delete" onclick="deletePost(${p.id})">Hapus</button>
+                <button class="reply-btn" onclick="toggleReply(${p.id})">Tanggapi</button>
+            </div>
+
+            <div class="reply-input" id="replyBox${p.id}">
+                <input type="text" id="rname${p.id}" placeholder="Nama">
+                <input type="text" id="rmsg${p.id}" placeholder="Balasan">
+                <button onclick="addReply(${p.id})">Kirim</button>
+            </div>
+
+            <div class="reply-box">
+                ${(replies || []).map(r => `
+                    <div class="reply-item">
+                        💬 <b>${r.name}</b>: ${r.message}
+                    </div>
+                `).join("")}
+            </div>
+
+        </div>
+        `;
+    }
+}
+
+/* ================= ADD POST ================= */
+async function addPost(){
+    let name = document.getElementById("name").value;
+    let message = document.getElementById("message").value;
+
+    if(!name || !message) return;
+
+    await db.from("forum_posts").insert([{
+        name,
+        message,
+        likes:0
+    }]);
+
+    document.getElementById("message").value = "";
+    loadPosts();
+}
+
+/* ================= LIKE ================= */
+async function likePost(id, likes){
+    await db
+    .from("forum_posts")
+    .update({ likes: likes+1 })
+    .eq("id", id);
+
+    loadPosts();
+}
+
+/* ================= DELETE ================= */
+async function deletePost(id){
+    await db.from("forum_posts").delete().eq("id", id);
+    loadPosts();
+}
+
+/* ================= REPLY ================= */
+async function addReply(postId){
+
+    let name = document.getElementById("rname"+postId).value;
+    let message = document.getElementById("rmsg"+postId).value;
+
+    if(!name || !message) return;
+
+    await db.from("forum_replies").insert([{
+        post_id: postId,
+        name,
+        message
+    }]);
+
+    loadPosts();
+}
+
+/* ================= TOGGLE ================= */
+function toggleReply(id){
+    let box = document.getElementById("replyBox"+id);
+    box.style.display = box.style.display === "block" ? "none" : "block";
+}
+
+/* ================= START ================= */
+loadPosts();
+
+</script>
+
+</body>
+</html>

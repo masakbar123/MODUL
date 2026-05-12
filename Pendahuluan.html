@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pendahuluan & Latar Belakang Strength Training</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body{
+            background: linear-gradient(135deg,#020617,#0f172a,#111827);
+            color: white;
+            overflow-x: hidden;
+        }
+
+        /* BACKGROUND EFFECT */
+        body::before{
+            content: "";
+            position: fixed;
+            width: 500px;
+            height: 500px;
+            background: rgba(59,130,246,0.25);
+            border-radius: 50%;
+            top: -150px;
+            left: -150px;
+            filter: blur(120px);
+            animation: gerak1 10s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+
+        body::after{
+            content: "";
+            position: fixed;
+            width: 450px;
+            height: 450px;
+            background: rgba(236,72,153,0.25);
+            border-radius: 50%;
+            bottom: -150px;
+            right: -150px;
+            filter: blur(120px);
+            animation: gerak2 12s infinite alternate ease-in-out;
+            z-index: -1;
+        }
+
+        @keyframes gerak1{
+            from{
+                transform: translateY(0px);
+            }
+            to{
+                transform: translateY(100px);
+            }
+        }
+
+        @keyframes gerak2{
+            from{
+                transform: translateX(0px);
+            }
+            to{
+                transform: translateX(-120px);
+            }
+        }
+
+        .container{
+            width: 90%;
+            max-width: 1250px;
+            margin: auto;
+            padding: 40px 20px 80px;
+        }
+
+        /* LABEL */
+        .label{
+            display: inline-block;
+            padding: 10px 22px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.15);
+            border-radius: 50px;
+            margin-bottom: 25px;
+            font-size: 14px;
+            letter-spacing: 1px;
+            color: #cbd5e1;
+            backdrop-filter: blur(10px);
+        }
+
+        /* HERO */
+        .hero{
+            min-height: 85vh;
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-content{
+            max-width: 850px;
+            animation: fadeUp 1.4s ease;
+        }
+
+        .hero h1{
+            font-size: 70px;
+            line-height: 1.1;
+            margin-bottom: 25px;
+            font-weight: 800;
+        }
+
+        .gradient{
+            background: linear-gradient(to right,#38bdf8,#f472b6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p{
+            color: #d1d5db;
+            font-size: 18px;
+            line-height: 2;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .highlight{
+            color: #38bdf8;
+            font-weight: 600;
+        }
+
+        .button{
+            display: inline-block;
+            margin-top: 20px;
+            padding: 15px 35px;
+            background: linear-gradient(to right,#38bdf8,#2563eb);
+            border-radius: 50px;
+            text-decoration: none;
+            color: white;
+            font-weight: 600;
+            transition: 0.4s;
+            box-shadow: 0 10px 25px rgba(37,99,235,0.4);
+        }
+
+        .button:hover{
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(37,99,235,0.6);
+        }
+
+        /* SECTION TITLE */
+        .section-title{
+            text-align: center;
+            margin: 60px 0 50px;
+        }
+
+        .section-title h2{
+            font-size: 45px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p{
+            color: #cbd5e1;
+            font-size: 17px;
+        }
+
+        /* CARDS */
+        .cards{
+            display: grid;
+            grid-template-columns: repeat(auto-fit,minmax(320px,1fr));
+            gap: 30px;
+        }
+
+        .card{
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.1);
+            backdrop-filter: blur(14px);
+            border-radius: 28px;
+            padding: 35px;
+            transition: 0.5s;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before{
+            content: "";
+            position: absolute;
+            width: 120px;
+            height: 120px;
+            background: rgba(56,189,248,0.15);
+            border-radius: 50%;
+            top: -40px;
+            right: -40px;
+        }
+
+        .card:hover{
+            transform: translateY(-10px) scale(1.02);
+            background: rgba(255,255,255,0.12);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.4);
+        }
+
+        .card h3{
+            font-size: 25px;
+            margin-bottom: 18px;
+            color: #38bdf8;
+        }
+
+        .card p{
+            color: #e2e8f0;
+            line-height: 2;
+            text-align: justify;
+            font-size: 15px;
+        }
+
+        /* FOOTER */
+        .footer{
+            margin-top: 80px;
+            text-align: center;
+            color: #94a3b8;
+            font-size: 14px;
+        }
+
+        @keyframes fadeUp{
+            from{
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to{
+                opacity: 1;
+                transform: translateY(0px);
+            }
+        }
+
+        @media(max-width:768px){
+
+            .hero{
+                min-height: auto;
+                padding-top: 60px;
+            }
+
+            .hero h1{
+                font-size: 45px;
+            }
+
+            .hero p{
+                font-size: 16px;
+            }
+
+            .section-title h2{
+                font-size: 35px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- PENDAHULUAN -->
+        <section class="hero">
+
+            <div class="hero-content">
+
+                <div class="label">
+                    PENDAHULUAN & LATAR BELAKANG
+                </div>
+
+                <h1>
+                    Pentingnya 
+                    <span class="gradient">Strength Training</span>
+                    di Era Modern
+                </h1>
+
+                <p>
+                    Di era modern seperti sekarang, teknologi telah membuat hampir semua aktivitas
+                    menjadi lebih mudah dan praktis. Kita bisa bekerja, belajar, berbelanja,
+                    bahkan menikmati hiburan hanya dengan duduk di depan layar.
+                    Namun tanpa disadari, kebiasaan ini membuat tubuh semakin jarang bergerak.
+                </p>
+
+                <p>
+                    Gaya hidup sedenter atau <span class="highlight">kurang aktivitas fisik</span>
+                    menjadi salah satu penyebab menurunnya kesehatan masyarakat saat ini.
+                    Tubuh yang terlalu lama pasif akan mengalami penurunan kekuatan otot,
+                    mudah lelah, pegal, dan lebih rentan terkena penyakit seperti obesitas,
+                    diabetes, hingga gangguan jantung.
+                </p>
+
+                <p>
+                    Oleh karena itu, dibutuhkan aktivitas fisik yang mampu menjaga kebugaran,
+                    memperkuat tubuh, serta meningkatkan kualitas hidup.
+                    Salah satu bentuk latihan yang sangat efektif adalah
+                    <span class="highlight">strength training</span> atau latihan kekuatan.
+                </p>
+
+                <a href="halamanawal.html" class="button">Mulai Belajar</a>
+
+            </div>
+
+        </section>
+
+        <!-- PEMBAHASAN -->
+        <div class="section-title">
+            <h2>Mengapa Penting?</h2>
+            <p>
+                Mengenal manfaat strength training bagi kesehatan fisik dan mental
+            </p>
+        </div>
+
+        <div class="cards">
+
+            <div class="card">
+                <h3>🏋️ 1. Tubuh Butuh Dilatih</h3>
+                <p>
+                    Tubuh manusia ibarat mesin yang harus terus digunakan agar tetap bekerja
+                    dengan baik. Ketika tubuh terlalu sering diam dan jarang bergerak,
+                    otot perlahan akan melemah dan kehilangan fungsinya.
+                    <br><br>
+                    Strength training membantu tubuh tetap aktif dengan melatih otot
+                    untuk bekerja melawan beban. Latihan sederhana seperti push-up,
+                    squat, sit-up, maupun plank sudah cukup membantu menjaga kekuatan tubuh.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>💪 2. Bukan Sekadar Membentuk Otot</h3>
+                <p>
+                    Banyak orang menganggap latihan kekuatan hanya untuk binaragawan.
+                    Padahal kenyataannya, latihan ini penting untuk semua orang,
+                    baik remaja maupun orang dewasa.
+                    <br><br>
+                    Tujuan utamanya bukan hanya membentuk badan, tetapi membantu tubuh
+                    menjadi lebih kuat dalam menjalani aktivitas sehari-hari seperti
+                    membawa barang, menaiki tangga, hingga menjaga postur tubuh tetap baik.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🦴 3. Investasi untuk Masa Tua</h3>
+                <p>
+                    Seiring bertambahnya usia, massa otot manusia akan menurun secara alami.
+                    Jika tidak dijaga sejak muda, tubuh akan lebih mudah rapuh,
+                    kehilangan keseimbangan, dan rentan mengalami osteoporosis.
+                    <br><br>
+                    Dengan rutin melakukan strength training, otot dan tulang tetap kuat
+                    sehingga tubuh lebih sehat, aktif, dan mandiri hingga usia lanjut.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🔥 4. Membantu Membakar Lemak</h3>
+                <p>
+                    Otot merupakan jaringan aktif yang terus membakar energi.
+                    Semakin baik massa otot seseorang, semakin tinggi pula metabolisme tubuhnya.
+                    <br><br>
+                    Artinya, tubuh tetap membakar kalori meskipun sedang beristirahat.
+                    Inilah alasan strength training sangat efektif untuk membantu menjaga
+                    berat badan ideal dan meningkatkan kebugaran tubuh secara keseluruhan.
+                </p>
+            </div>
+
+            <div class="card">
+                <h3>🧠 5. Menjaga Kesehatan Mental</h3>
+                <p>
+                    Strength training tidak hanya berdampak pada fisik,
+                    tetapi juga kesehatan mental. Saat berhasil menyelesaikan latihan,
+                    tubuh akan melepaskan hormon endorfin yang membuat suasana hati lebih baik.
+                    <br><br>
+                    Latihan rutin dapat membantu mengurangi stres, rasa cemas,
+                    meningkatkan rasa percaya diri, dan membuat seseorang merasa lebih kuat
+                    baik secara fisik maupun emosional.
+                </p>
+            </div>
+
+        </div>
+
+        <div class="footer">
+            © 2026 Modul Pembelajaran PJOK — Strength Training
+        </div>
+
+    </div>
+
+</body>
+</html>
